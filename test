@@ -1,0 +1,31 @@
+variables:
+  VRA_PLATFORM:
+    description: "Plateforme cible"
+    value: "arcus"
+    options: ["arcus", "stratus", "cirrus"]
+  OWNER_DEPLOYMENT:        { description: "owner_deployment", value: "" }
+  VM_SIZING_REDHAT:        { description: "vm_sizing_redhat", value: "" }
+  DISPLAY_ELEMENT_FAMILY:  { description: "display_element_family", value: "" }
+  PROJECT_NAME:            { description: "project_name", value: "" }
+  APPLICATION_CODE:        { description: "application_code", value: "" }
+  APPLICATION_ENVIRONMENT: { description: "application_environment", value: "" }
+  APPLICATION_OPERATING_SITE: { description: "application_operating_site", value: "" }
+  NETWORK_EXPOSURE_ZONE:   { description: "network_exposure_zone", value: "" }
+  APPLICATION_CRITICALITY: { description: "application_criticality", value: "" }
+  # ... ajoutez les autres variables de votre main.tf sur le même modèle
+
+
+
+    - |
+      jq -n \
+        --arg vra_platform "$VRA_PLATFORM" \
+        --arg owner_deployment "$OWNER_DEPLOYMENT" \
+        --arg vm_sizing_redhat "$VM_SIZING_REDHAT" \
+        --arg display_element_family "$DISPLAY_ELEMENT_FAMILY" \
+        --arg project_name "$PROJECT_NAME" \
+        --arg application_code "$APPLICATION_CODE" \
+        --arg application_environment "$APPLICATION_ENVIRONMENT" \
+        --arg application_operating_site "$APPLICATION_OPERATING_SITE" \
+        --arg network_exposure_zone "$NETWORK_EXPOSURE_ZONE" \
+        --arg application_criticality "$APPLICATION_CRITICALITY" \
+        '$ARGS.named | with_entries(select(.value != ""))' > terraform.auto.tfvars.json
